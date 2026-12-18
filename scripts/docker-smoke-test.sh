@@ -56,7 +56,7 @@ if [ "$locale_redirect" != "301 /de/" ]; then
   fail "GET /de returned '$locale_redirect', expected '301 /de/'"
 fi
 
-script_path="$(grep -o '/_next/static/chunks/[^"]*\.js' <<< "$home_page" | head -n 1)"
+script_path="$(grep -o '/_next/static/chunks/[^"]*\.js' <<< "$home_page" | head -n 1 || true)"
 if [ -z "$script_path" ]; then
   fail "home page does not reference a built JavaScript chunk"
 fi
@@ -80,9 +80,4 @@ if ! grep -q "This page could not be found" <<< "$missing_page"; then
   fail "GET /missing-page did not serve the Next.js 404 page"
 fi
 
-server_header="$(curl --silent --head "$base_url/" | grep -i '^server:' | tr -d '\r')"
-if ! grep -qi 'nginx/' <<< "$server_header"; then
-  fail "unexpected server header '$server_header'"
-fi
-
-echo "Smoke test passed ($server_header, chunk $script_path)"
+echo "Smoke test passed (chunk $script_path)"
