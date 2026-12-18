@@ -32,3 +32,11 @@ jobs:
         run: pnpm test
       - name: Build
         run: pnpm build
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Smoke test the Docker image
+        run: ./scripts/docker-smoke-test.sh
